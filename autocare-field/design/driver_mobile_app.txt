@@ -1,0 +1,164 @@
+# Build AutoCare Tanzania Driver/Technician Mobile App
+
+Build a complete, runnable **Flutter mobile app** named **AutoCare Field** for roadside-assistance drivers, towing operators, and automotive technicians in Tanzania. Use **Supabase** for authentication, PostgreSQL, storage, and realtime data.
+
+This app is part of the AutoCare Tanzania platform. It must work with the **same Supabase project and shared data contracts** as the Customer app, Provider app, and Admin dashboard. Generate working project files, not just an architecture proposal or static screens.
+
+## Visual design
+
+Use the attached Driver/Technician design PDF as the reference for these 18 screens:
+
+1. Splash
+2. Onboarding
+3. Sign In
+4. Technician Registration
+5. Document Verification
+6. Approval Status
+7. Home / Availability
+8. Incoming Job
+9. Job Details
+10. Navigation
+11. Arrived / Check-In
+12. Active Job
+13. Add Parts & Charges
+14. Job Completion
+15. Payment Status
+16. Job History
+17. Earnings
+18. Profile & Settings
+
+Use **#7f1d1d** as the primary color. Create a modern, friendly interface with subtle shine, burgundy gradients used sparingly, white backgrounds, warm neutral cards, clear status colors, rounded controls, and readable text. Optimize for Android phones and outdoor use: important job information and buttons must remain easy to read and tap.
+
+Use **TSh** for money. Use Tanzania-oriented locations and examples. Support English and Swahili through localization files, with a language setting in the app.
+
+## Technical stack
+
+* Flutter and Dart with current stable, compatible packages.
+* `supabase_flutter` for Supabase integration.
+* Riverpod for state management and dependency injection.
+* `go_router` for navigation and authentication redirects.
+* Feature-first folders with presentation, model/domain, and repository/data responsibilities separated.
+* Typed models, reusable UI components, validated forms, pagination, and clear loading, empty, offline, and error states.
+* Supabase SQL migrations, Row Level Security policies, storage policies, and secure server-side functions.
+* Unit, widget, and integration tests for the main job workflow.
+
+Use build-time configuration for the Supabase URL and **publishable key**. Never place a secret or service-role key in Flutter.
+
+## Accounts and verification
+
+Support sign-up, sign-in, password reset, session restoration, and sign-out. Collect name, phone, city, service area, and one or more roles: **Driver**, **Mechanic**, **Tow Operator**, or another approved field role.
+
+Collect only documents required for the selected role, such as identity information, relevant license or qualification, and vehicle information where applicable. Upload documents to private storage.
+
+Show **Under Review**, **Approved**, or **Rejected** status, including a rejection reason and resubmission path. Only an administrator can approve a worker. A worker must not be able to approve themselves, assign themselves to a business, or change their own permissions through the client.
+
+Support two relationships:
+
+* An independent field worker approved to receive eligible platform jobs.
+* A staff member assigned to one or more approved provider businesses.
+
+Scope every job and business action to the worker’s actual approved membership and permissions.
+
+## Availability and dispatch
+
+The worker can switch **Online** or **Offline**. Show their current status clearly. An online worker may receive jobs matching their approved skills, service area, and availability.
+
+Implement this job lifecycle:
+
+**Requested → Offered → Accepted → En Route → Arrived → In Progress → Awaiting Customer Approval if extra charges apply → Work Completed → Customer Confirmed → Payment Pending/Verified → Closed**
+
+Include appropriate Declined, Cancelled, Expired, and Disputed outcomes. Record each transition with actor, timestamp, and reason where needed. Define exactly which transitions a worker, provider, customer, or administrator may make.
+
+Incoming job cards must show the service type, customer’s relevant vehicle information, approximate location, distance when available, proposed fee, and response deadline. Do not reveal unnecessary customer information before the worker accepts. Prevent two workers from accepting the same exclusive assignment through a single atomic server-side operation.
+
+Use realtime updates for job offers and status changes, with authorization for each subscriber. Reconnect safely after network interruptions and refresh the authoritative job state after reconnecting.
+
+## Job execution
+
+### Job details
+
+Show the customer contact methods, vehicle, issue description, agreed service, location, instructions, and applicable safety notes. Allow calls and in-app messaging where available.
+
+### Navigation and arrival
+
+Request location permission when the worker starts navigation or enables live location. Show a route through a configurable maps/navigation integration. If no map credentials are configured, offer an external map deep link and show the address in text.
+
+Share location only while necessary for an active assignment and only with authorized participants. Provide visible controls and clear status for location sharing. Do not claim a live ETA unless location and routing data support it.
+
+On arrival, record a timestamp and available GPS evidence. If GPS is unavailable, allow a documented manual arrival flow that the customer or provider can verify.
+
+### Active job
+
+Show a service checklist, work notes, photos, parts used, and elapsed time. Permit before-and-after photos and a clear completion summary. Preserve draft notes locally if the connection drops; synchronize safely without duplicating events.
+
+### Extra parts and charges
+
+Allow a worker to propose additional parts or labor with quantity, unit price, reason, and total. Submit the proposal to the customer for approval. **Do not add unapproved charges to the agreed amount.** Record approval or rejection and keep an immutable price history.
+
+### Completion
+
+Capture a final checklist, before-and-after photos where relevant, customer confirmation or documented exception, and a timestamp. A worker’s “Complete Job” action must not silently mark payment as received.
+
+## Payment and earnings
+
+Show invoice details and distinct states such as **Pending**, **Processing**, **Verified**, **Failed**, and **Refunded**. Treat payment confirmation as a server-side action based on a verified gateway event or authorized administrative action. Never trust a mobile callback to declare a payment successful.
+
+Show Today, Week, and Month earnings, completed jobs, pending payouts, paid payouts, and payout history. Clearly distinguish the job price from the worker’s actual earnings after any platform or provider share. Use exact monetary arithmetic, never floating point.
+
+If no payment or payout integration is configured, display a clearly labeled development mode. Do not present simulated payments as real transactions.
+
+## Job history, messages, and settings
+
+Provide searchable job history with Completed, Cancelled, and Disputed filters. Each job should have its timeline, earnings, notes, and rating where applicable.
+
+Allow worker-to-customer or worker-to-provider messages only within authorized jobs. Include unread indicators, timestamps, attachment access controls, and pagination.
+
+Profile and settings must include role, verified status, approved skills, service area, vehicle details where applicable, availability, language, notifications, password change, support, and sign-out.
+
+## Shared Supabase schema
+
+**Inspect the existing Customer and Provider app migrations before writing new migrations. Extend shared tables instead of creating conflicting copies.**
+
+Reuse shared tables such as `profiles`, `businesses`, `business_members`, `customer_vehicles`, `bookings`, `booking_status_events`, `orders`, `payments`, `conversations`, `messages`, and `notifications` where appropriate.
+
+Add or extend tables for:
+
+* `field_worker_profiles`
+* `field_worker_roles`
+* `worker_documents`
+* `worker_vehicles`
+* `worker_business_memberships`
+* `worker_availability`
+* `worker_service_areas`
+* `job_offers`
+* `job_assignments`
+* `job_status_events`
+* `job_checklist_items`
+* `job_work_notes`
+* `job_photos`
+* `extra_charge_requests`
+* `extra_charge_items`
+* `location_updates`
+* `worker_earnings`
+* `payouts`
+* `audit_events`
+
+Use appropriate keys, checks, indexes, timestamps, and retention rules. Avoid storing a continuous location trail when a short-lived current location is sufficient.
+
+## Security
+
+Enable Row Level Security on all exposed tables. Workers can see only their own profile and their authorized offers, assignments, messages, earnings, and relevant customer details. Business owners can see assignments belonging to their business. Customers can see their own jobs and only the location information needed for their active assignment.
+
+Protect identity documents, job photos, and message attachments through private storage policies. Use secure server-side functions for approval, dispatch, exclusive job acceptance, valid status transitions, extra-charge approval, payment verification, and payout creation. Do not rely on UI checks alone.
+
+Test cross-account access: worker A cannot read worker B’s earnings or documents, an unassigned worker cannot read a customer’s private details, and a provider cannot alter another business’s assignments.
+
+## Required deliverables
+
+Create the full Flutter project, assets, migrations, policies, functions, `.env.example`, seed data, tests, and README. Document setup for Supabase, Android permissions, maps, notifications, and any payment integration.
+
+Run formatting, static analysis, and relevant tests, and fix failures. Make every visible primary button perform a real action or open a working flow.
+
+## Acceptance criteria
+
+An approved worker can go online, receive an authorized job offer, accept it without double assignment, navigate to the customer, mark arrival, record work, request approval for additional charges, complete the job, and see its verified payment and earnings status. The customer and provider apps can see the corresponding authorized updates through the shared backend. An offline or unapproved worker cannot accept jobs, and no worker can access another worker’s private records.

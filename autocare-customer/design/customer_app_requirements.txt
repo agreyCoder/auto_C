@@ -1,0 +1,144 @@
+# Build AutoCare Tanzania Customer Mobile App
+
+Build a complete, runnable **Flutter mobile application** named **AutoCare Tanzania** for vehicle owners in Tanzania. Use **Supabase** for authentication, PostgreSQL, storage, and realtime features. The app must share a backend and compatible data model with the separate AutoCare Provider app, Driver/Technician app, and Admin dashboard.
+
+Generate the actual project files, migrations, policies, and tests. Do not stop at a prototype or a description.
+
+## Product and design
+
+AutoCare Tanzania helps customers manage their vehicles, discover verified automotive businesses, book repairs, buy compatible spare parts, request emergency assistance, and access car sales, rentals, and professional drivers.
+
+Use the supplied **AutoCare Tanzania customer app screen designs** as the visual reference. Use orange as the primary brand color, white backgrounds, dark readable text, rounded cards, restrained shadows, clear icons, and polished automotive photography. Preserve a consistent design system across all screens. Make the interface responsive on small Android phones.
+
+Use **TSh** for prices and Tanzania-oriented locations and examples. Support English initially, with an internationalization structure and Swahili translations for the main navigation and customer journeys.
+
+Implement these reference screens first:
+
+1. Splash
+2. Onboarding
+3. Sign In
+4. Home
+5. My Vehicles
+6. Find Services
+7. Service Listings and Map
+8. Provider Details
+9. Book Service
+10. Emergency Assistance
+11. Spare Parts
+12. Parts Listing
+13. Cart and Checkout
+
+Then add the connected screens needed to complete each journey: sign-up, password reset, vehicle forms, service details, bookings, order history, tracking, messages, notifications, payments, reviews, maintenance, service history, profile, settings, car sales, rentals, and driver bookings.
+
+## Technical stack and structure
+
+* Flutter and Dart using current stable, mutually compatible packages.
+* `supabase_flutter` for Supabase.
+* Riverpod for state management and dependency injection.
+* `go_router` for navigation and authentication redirects.
+* Feature-first folders with separate UI, application logic, models, and repository/data layers.
+* Typed models, reusable components, form validation, pagination, and consistent loading, empty, offline, and error states.
+* Secure configuration for the Supabase URL and **publishable key**. Never put a secret or service-role key in the Flutter app.
+* Local caching for useful read-only data and explicit retry behavior when connectivity returns. Prevent duplicate bookings or orders after a retry.
+
+Provide a README, `.env.example`, setup instructions, Supabase migrations, storage policies, server-side functions where required, and meaningful tests.
+
+## Authentication and account
+
+Implement email/password sign-up and sign-in, password reset, session restoration, sign-out, and profile editing. Support phone authentication only when the required Supabase configuration is available; otherwise collect a contact phone number separately. Show clear verification and validation states.
+
+A customer may also be a provider in the wider platform, but signing into this app must never grant provider or administrator permissions automatically.
+
+## Vehicle profile: the center of the app
+
+Customers can add and manage multiple vehicles. Record make, model, year, trim where available, registration number, VIN/chassis number, fuel type, mileage, photos, and optional notes. Let the customer choose an active vehicle, and show it throughout service, parts, maintenance, and booking flows.
+
+Implement:
+
+* Vehicle list and vehicle details
+* Add, edit, archive, and switch active vehicle
+* Service history and recorded parts
+* Maintenance schedule and upcoming reminders
+* Vehicle expenses and mileage updates
+
+Validate sensitive identifiers and do not expose a customer’s vehicles to unrelated providers. A provider receives only the vehicle information needed for a booking, order, or quotation involving that provider.
+
+## Home and discovery
+
+Show the active vehicle, search, nearby verified businesses, upcoming bookings, maintenance reminders, and shortcuts to Spare Parts, Repairs & Maintenance, Emergency, Car Sales, Car Rental, Hire Driver, and Car Wash.
+
+Let customers discover businesses by current location or a manually selected location. Provide list and map views with distance, rating, price where applicable, open-now status, availability, and verification filters. Obtain location permission only when needed, and offer manual location entry if permission is denied. Do not treat a location or ETA as live unless it is backed by actual data.
+
+## Repair and maintenance booking
+
+Implement the complete flow:
+
+**Select vehicle → Choose service → Find provider → View provider → Choose date/time → Add notes/photos → Review estimate → Confirm booking → Track status → Pay if configured → Review provider**
+
+Provider profiles should show verified status, services, indicative prices, business hours, location, ratings, reviews, and contact options. Show booking states such as Requested, Accepted, Rescheduled, In Progress, Completed, Declined, and Cancelled, with a timestamped history.
+
+Customers can request a quotation, review line items, accept or reject it, and see when its price or validity changes. Require explicit customer acceptance before treating a quotation as the agreed price.
+
+Prevent duplicate bookings from repeated taps, refreshes, or network retries. Validate permitted status changes on the server.
+
+## Emergency assistance
+
+Provide emergency options for flat tyre, dead battery, fuel delivery, breakdown, accident, lockout, and towing. Let the customer select a vehicle, confirm their location, add a description or photo, and submit a request.
+
+Display request status, assigned provider or technician, available contact methods, and location/ETA only when supported by real tracking data. Allow cancellation according to documented rules. Design a clear fallback when no provider is available. Emergency assistance is a request workflow; do not imply that help has been dispatched until a provider actually accepts.
+
+## Spare-parts marketplace
+
+Support searching by part name, category, brand, OEM reference, part number, compatible vehicle, and VIN/chassis where a verified compatibility source exists. Allow photo-assisted search only when an actual image search service has been configured; otherwise use photo attachment for a seller inquiry.
+
+Implement product listings, seller details, compatibility information, condition, stock status, price, favorites, cart, checkout, delivery or collection selection, order history, and order status tracking. Mark compatibility as **unverified** when the system cannot confirm it.
+
+Calculate totals accurately, including quantity, delivery charges, and applicable fees. Confirm current stock and final price on the server before placing an order. Never let concurrent orders oversell stock.
+
+## Additional marketplaces
+
+Create usable customer journeys and database foundations for:
+
+* **Car sales:** browse and filter listings, view details, save listings, contact a dealer, and submit inquiries.
+* **Car rentals:** search by location and dates, compare vehicles, request or confirm a reservation according to availability.
+* **Professional drivers:** browse verified drivers or companies and request a trip with pickup, destination, time, and trip type.
+
+Keep payments and availability honest. Do not display a reservation as confirmed until the appropriate provider or server-side operation confirms it.
+
+## Messages, notifications, and reviews
+
+Allow customer-to-provider messages linked to a booking, quotation, order, or inquiry. Include timestamps, unread counts, pagination, and appropriate attachment access. Only participants may read a conversation.
+
+Provide in-app notifications for booking decisions, quotations, order changes, emergency updates, and maintenance reminders. Add a push-notification adapter that can be configured when credentials are supplied.
+
+Allow a customer to review a provider only after a qualifying completed transaction. Prevent duplicate or fraudulent reviews through server-side checks.
+
+## Payments
+
+Build a payment abstraction suitable for later integration with a Tanzania-compatible gateway or mobile-money provider. Keep payment initiation, webhook verification, refunds, commissions, and payment status changes on the server. Never mark an order or booking as paid based only on a Flutter callback. Show the customer the actual payment state and provide a safe retry path.
+
+If no gateway credentials are supplied, implement a clearly labeled development checkout mode that creates no real charge and never claims a real payment succeeded.
+
+## Shared Supabase database
+
+Create or extend SQL migrations compatible with the provider app for:
+
+`profiles`, `customer_vehicles`, `vehicle_service_records`, `maintenance_schedules`, `businesses`, `business_capabilities`, `services`, `products`, `product_vehicle_compatibility`, `bookings`, `booking_status_events`, `quotation_requests`, `quotations`, `quotation_items`, `orders`, `order_items`, `order_status_events`, `emergency_requests`, `conversations`, `conversation_participants`, `messages`, `favorites`, `reviews`, `payments`, `notifications`, `car_listings`, `rental_vehicles`, `rental_reservations`, and `driver_requests`.
+
+Use appropriate foreign keys, indexes, constraints, and timestamps. Store monetary values using an exact representation, never floating point.
+
+**Before generating migrations, inspect the provider app schema if it exists. Extend its tables rather than creating conflicting copies.** Keep business, booking, product, order, quotation, and message identifiers consistent across the applications.
+
+## Access control and security
+
+Enable Row Level Security on every exposed application table. A customer can access their own profile, vehicles, bookings, orders, and relevant conversations. A provider can access only records belonging to its business and transactions. Public discovery must expose only approved provider information and published listings.
+
+Use private storage and suitable policies for vehicle documents, customer uploads, and message attachments. Use server-side functions for privileged status changes, inventory reservation, payment confirmation, review eligibility, and other actions that should not trust client-supplied values.
+
+Include tests showing that customer A cannot read customer B’s private records and that an unrelated provider cannot read either customer’s transaction data.
+
+## Delivery and acceptance criteria
+
+Create all Flutter source files and assets, Supabase migrations and policies, required server-side functions, configuration examples, seed data, tests, and a clear README. Run formatting, analysis, and relevant tests; fix failures.
+
+The finished Android app must allow a new customer to sign up, add a vehicle, find a verified garage, submit and track a booking, request a quotation, browse parts, place an order using the configured checkout mode, send a message, and view service history. Its screens must use the orange customer design and work with the same backend contracts as the provider app. Do not leave visible buttons without a real action.

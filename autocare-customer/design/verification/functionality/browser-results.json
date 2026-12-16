@@ -1,0 +1,164 @@
+{
+  "screens": 13,
+  "viewportWidths": [
+    390,
+    320
+  ],
+  "pageErrors": [],
+  "writes": [
+    {
+      "name": "favorites",
+      "body": {
+        "customer_id": "10000000-0000-4000-8000-000000000001",
+        "kind": "business",
+        "target_id": "20000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "name": "request_booking",
+      "body": {
+        "p_vehicle": "30000000-0000-4000-8000-000000000001",
+        "p_service": "service1",
+        "p_time": "2026-10-10T11:41:20.917Z",
+        "p_note": "",
+        "p_request_key": "0559f9b0-efc1-42fe-9374-1505f33e3044"
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "services",
+        "p_search": "",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_vehicle_read",
+      "body": {
+        "p_id": "30000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "services",
+        "p_search": "",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "businesses",
+        "p_search": "",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "services",
+        "p_search": "brake",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "businesses",
+        "p_search": "brake",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "products",
+        "p_search": "",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "products",
+        "p_search": "JTE12345678901234",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_catalog",
+      "body": {
+        "p_kind": "products",
+        "p_search": "",
+        "p_offset": 0,
+        "p_limit": 50
+      }
+    },
+    {
+      "name": "ac_customer_checkout",
+      "body": {
+        "p_items": [
+          {
+            "product_id": "part1",
+            "quantity": 2
+          }
+        ],
+        "p_delivery": "collection",
+        "p_address": "",
+        "p_key": "ea19e8bc-5cbc-4266-aba9-dbbaa4e6200d",
+        "p_expected": 24000000
+      }
+    },
+    {
+      "name": "ac_customer_detail",
+      "body": {
+        "p_kind": "order",
+        "p_id": "order1"
+      }
+    },
+    {
+      "name": "ac_customer_request",
+      "body": {
+        "p_kind": "emergency",
+        "p_key": "5412f88b-4be9-41fc-8623-b119e0ce5158",
+        "p_data": {
+          "vehicle_id": "30000000-0000-4000-8000-000000000001",
+          "type": "Flat Tyre",
+          "location_text": "Mikocheni, Dar es Salaam",
+          "note": "",
+          "latitude": null,
+          "longitude": null
+        }
+      }
+    },
+    {
+      "name": "ac_customer_detail",
+      "body": {
+        "p_kind": "emergency",
+        "p_id": "emergency1"
+      }
+    },
+    {
+      "name": "ac_customer_record_save",
+      "body": {
+        "p_id": "record1",
+        "p_vehicle": "30000000-0000-4000-8000-000000000001",
+        "p_title": "Oil change updated",
+        "p_notes": "Routine",
+        "p_cost": 1500000,
+        "p_serviced": "2026-09-01T10:00:00Z",
+        "p_parts": [
+          "Oil filter"
+        ]
+      }
+    }
+  ]
+}

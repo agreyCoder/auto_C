@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "AutoCare Field",
+    "slug": "autocare-field",
+    "version": "1.0.0",
+    "scheme": "autocarefield",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#7f1d1d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.autocare.tanzania.field"
+    },
+    "android": {
+      "package": "com.autocare.tanzania.field",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#7f1d1d"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Share your location only during active AutoCare assignments."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Add before and after job photos.",
+          "cameraPermission": "Capture job evidence.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-document-picker"
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+# Build AutoCare Tanzania Provider Mobile App
+
+Build a complete, runnable **Flutter mobile application** named **AutoCare Provider** for automotive businesses in Tanzania. Use **Supabase** for authentication, PostgreSQL, storage, and realtime features.
+
+The provider app is one part of a larger AutoCare Tanzania platform. Customers use a separate app, drivers and technicians use a separate field-work app, and administrators use a web dashboard. Design the provider app and database so these applications can later share the same Supabase project without giving providers administrator privileges.
+
+## Design reference
+
+Implement these 18 screens and their connected workflows:
+
+1. Splash
+2. Provider Onboarding
+3. Sign In
+4. Choose Business Type
+5. Business Registration
+6. Verification
+7. Dashboard
+8. Bookings
+9. Booking Details
+10. Services Management
+11. Orders
+12. Earnings & Profile
+13. Inventory
+14. Add Product
+15. Quotations
+16. Messages
+17. Staff
+18. Analytics
+
+Use the supplied AutoCare Tanzania provider design images as the visual reference. Primary color: **#0003C7**. Use white backgrounds, pale blue cards, rounded controls, clear typography, restrained shadows, and accessible contrast. The UI should feel polished on Android phones and adapt to smaller screens. Use **TSh** for money and Tanzania-oriented examples. Support English initially, with a localization structure ready for Swahili.
+
+## Technical stack
+
+* Flutter and Dart with current stable, compatible packages.
+* `supabase_flutter` for Supabase integration.
+* Riverpod for state management and dependency injection.
+* `go_router` for navigation and authentication redirects.
+* A feature-first project structure with separate presentation, domain/model, and data/repository responsibilities.
+* Typed models, form validation, reusable widgets, loading and error states, and responsive layouts.
+* Supabase SQL migrations and seed data that can be run in a local or hosted Supabase project.
+* Unit tests for business rules and repositories, widget tests for important forms, and integration tests for the main provider journey.
+
+Do not embed a Supabase secret or service-role key in the Flutter application. Configure the Supabase URL and **publishable key** through build configuration and document setup in `.env.example` or an equivalent example file. Keep privileged actions in secure server-side functions.
+
+## Provider types
+
+Support these business types:
+
+* Garage or mechanic business
+* Spare-parts seller
+* Car dealer
+* Rental company
+* Towing or roadside-assistance company
+* Other automotive service business
+
+A provider may enable more than one approved business capability. Show relevant dashboard modules according to the provider’s approved capabilities: for example, bookings and services for garages; products, inventory, and orders for parts sellers; vehicle listings and inquiries for dealers; vehicles and reservations for rental companies; and dispatch requests for towing businesses. Build working CRUD and workflows for garages and spare-parts sellers first. For the other types, implement their registration, capability-aware navigation, database foundation, and usable management screens; clearly identify any integrations that require external credentials.
+
+## Authentication and onboarding
+
+Implement email/password sign-up and sign-in, password reset, session restoration, sign-out, and clear validation messages. If phone authentication is enabled, implement it through supported Supabase Auth configuration; otherwise keep the phone number as verified business contact information and document the required setup.
+
+After registration:
+
+1. Select one or more business types.
+2. Enter business name, owner details, contact details, location, description, hours, and service area.
+3. Upload required identity and business documents to private storage.
+4. Submit the application for review.
+5. Show a **Pending Review** screen until an administrator approves it.
+6. Display rejection reasons and allow document resubmission.
+7. Permit marketplace publishing and accepting work only after approval.
+
+The provider must never be able to mark their own application as approved or assign themselves an administrator role.
+
+## Core workflows
+
+### Dashboard
+
+Show verification status, this month’s earnings, total bookings, active services or products, recent activity, unread messages, and quick actions. Use actual Supabase data. Provide appropriate empty states when the account is new.
+
+### Bookings
+
+Show New, Upcoming, In Progress, Completed, and Cancelled views. Include customer and vehicle details, service, location, requested time, price, notes, and timeline. Providers can accept, decline with a reason, propose a new time, start permitted work, and mark it ready for completion. Enforce valid state transitions on the server, prevent double acceptance, and retain a timestamped audit trail.
+
+### Services and quotations
+
+Providers can create, edit, enable, and disable services with category, description, base price, estimated duration, and service area. They can respond to quotation requests with parts, labor, taxes or fees where applicable, validity date, notes, and an accurate total. Customers must explicitly accept a quotation before it becomes an agreed price.
+
+### Inventory and orders
+
+Parts sellers can add product images, part numbers, OEM references, brands, condition, compatible vehicles, price, quantity, and availability. Support search, filters, stock adjustments, and low-stock indicators. Show New, Processing, Ready, Completed, and Cancelled orders. Reserve or decrement stock through a safe server-side operation so concurrent orders cannot oversell inventory. Keep order history and status timestamps.
+
+### Messages
+
+Provide customer-to-provider conversations linked to a booking, quotation, or order. Use realtime updates where appropriate, unread counts, timestamps, pagination, and attachment handling. Only conversation participants may access messages.
+
+### Staff
+
+A business owner can invite staff, assign business-scoped roles, set availability, and assign jobs. Staff access must be limited to their own business and granted permissions. A staff member may belong to more than one business without data leaking between them.
+
+### Earnings and analytics
+
+Show completed-work totals, order revenue, commissions, payouts, refunds, booking conversion, service performance, and customer ratings. Clearly distinguish **gross sales**, **platform fees**, and **net earnings**. Treat payment-provider and payout integrations as configurable adapters. Never show an unverified payment as paid.
+
+### Profile and settings
+
+Allow updates to business profile, approved capabilities, opening hours, service radius, notification preferences, language, and password. Show subscription status if the platform enables subscriptions.
+
+## Suggested database foundation
+
+Create well-named tables and migration files for:
+
+* `profiles`
+* `businesses`
+* `business_members`
+* `business_capabilities`
+* `verification_submissions`
+* `verification_documents`
+* `business_locations`
+* `business_hours`
+* `service_categories`
+* `services`
+* `products`
+* `product_images`
+* `product_vehicle_compatibility`
+* `inventory_movements`
+* `customer_vehicles`
+* `bookings`
+* `booking_status_events`
+* `quotation_requests`
+* `quotations`
+* `quotation_items`
+* `orders`
+* `order_items`
+* `order_status_events`
+* `conversations`
+* `conversation_participants`
+* `messages`
+* `staff_assignments`
+* `reviews`
+* `payments`
+* `payouts`
+* `subscriptions`
+* `notifications`
+* `audit_events`
+
+Choose appropriate foreign keys, unique constraints, checks, indexes, timestamps, and soft-deletion rules. Store monetary amounts as integer minor units or a consistent exact numeric type; never use floating point for financial calculations. Use geospatial fields or a documented location-search approach for nearby discovery.
+
+## Security requirements
+
+Enable Row Level Security on every application table exposed through Supabase. Write and test policies for owners, business staff, customers involved in a transaction, and administrators. Scope provider records through verified business membership and role, not a business ID supplied by the client. Protect storage buckets for identity documents, product photos, and message attachments with suitable policies. Use private storage and short-lived signed URLs for verification documents.
+
+Move privileged operations—verification decisions, commission calculation, payment confirmation, payout creation, sensitive status transitions, and inventory reservation—to secure server-side functions. Validate the authenticated caller and permissions in those functions. Never trust a role, price, approval flag, or payment status sent from the mobile client.
+
+## Notifications and integrations
+
+Create an in-app notification center and database-backed notification records. Add interfaces for push notifications, maps/geocoding, payments, and SMS so credentials can be configured later. If an integration is unavailable, keep the app functional with a clearly labeled local-development implementation; do not simulate successful real payments or send fake production alerts.
+
+## Required delivery
+
+Generate the actual project files, not only an outline:
+
+* Complete Flutter source code and assets
+* `pubspec.yaml`
+* Supabase migrations, RLS policies, storage policies, and seed data
+* Secure server-side functions needed by implemented workflows
+* `.env.example` with explanations but no secrets
+* README with Flutter setup, Supabase setup, migration commands, configuration, run commands, and build commands
+* Tests and a short list of any remaining external-service setup
+
+Build in working increments. After each major feature, run formatting, static analysis, and relevant tests; fix failures before continuing. Do not leave buttons connected to no action or use hard-coded dashboard figures as if they were live data.
+
+## Acceptance criteria
+
+A new provider can register, submit business documents, and see a pending status. An administrator can approve the provider through the secure backend. An approved garage can publish services, respond to a booking, create a quotation, message the customer, and see completed work reflected in earnings. An approved parts seller can publish products, manage stock, and process an order without overselling. A provider from another business cannot read or change these records. The app builds and runs on Android with clear loading, empty, offline, validation, and error states.

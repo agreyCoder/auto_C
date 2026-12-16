@@ -1,0 +1,149 @@
+# Build AutoCare Tanzania Admin Web Dashboard
+
+Build a complete, runnable **AutoCare Tanzania Admin Dashboard** using **React, TypeScript, and Supabase**. Generate the full application, database migrations, security policies, server-side functions, tests, and documentation. Do not produce only mockups or an architecture outline.
+
+This dashboard administers the same AutoCare Tanzania platform used by the **Customer**, **Provider**, and **Driver/Technician** mobile apps. It must use their shared Supabase project and data contracts. Before creating migrations, inspect any existing platform schema and extend it without duplicating or breaking shared tables.
+
+## Visual reference
+
+Implement the 12 views shown in the attached admin dashboard PDF:
+
+1. Admin Sign In
+2. Overview
+3. Provider Verification
+4. Verification Detail
+5. Users & Roles
+6. Bookings
+7. Emergency Dispatch
+8. Marketplace Moderation
+9. Finance & Payouts
+10. Support & Disputes
+11. Reports & Analytics
+12. Settings & Audit Logs
+
+Match the design’s desktop layout: **#0F172A** sidebar, **#F97316** actions and highlights, white content area, clear tables, polished cards, and readable charts. Make the dashboard responsive for tablet screens. Use **TSh** for money and Tanzania-oriented examples. Use accessible controls and distinguish statuses with text as well as color.
+
+## Technical stack
+
+* React + TypeScript with Vite.
+* React Router for protected routes and page navigation.
+* Tailwind CSS for the design system.
+* TanStack Query for server-state fetching, caching, and invalidation.
+* Supabase JavaScript client for authorized browser queries and authentication.
+* React Hook Form and Zod for validated forms.
+* A suitable accessible component library or well-built reusable components.
+* Charts and a map integration behind replaceable adapters.
+* Feature-based folders with separate pages, components, hooks, schemas, and data access.
+
+Use current stable, compatible package versions. Create `.env.example` and setup instructions. The browser may receive the Supabase URL and **publishable key only**. Never expose a secret or service-role key in React code, built assets, or browser environment variables.
+
+## Authentication and admin roles
+
+Build admin sign-in, sign-out, password reset, session restoration, session expiry handling, and protected routes. Do not allow public admin sign-up.
+
+Support these platform roles:
+
+* **Super Admin:** platform settings, administrator management, and all modules.
+* **Administrator:** daily operations within explicitly granted permissions.
+* **Verification Officer:** provider and field-worker verification.
+* **Finance Administrator:** financial review, payment reconciliation, and payouts.
+* **Customer Support:** support tickets, disputes, and permitted customer records.
+* **Marketplace Moderator:** review listings and reported content.
+
+Create a secure, documented **first-admin bootstrap procedure** run only from a trusted server or Supabase administration environment. Never let a user grant themselves an admin role through the dashboard. A frontend route guard improves navigation but is **not** the authorization boundary: enforce every permission in the database and server-side functions.
+
+Offer MFA setup and enforcement for privileged roles when configured. Record administrator sign-ins and significant security events.
+
+## Overview
+
+Show real data for customers, active providers, pending verification, bookings, emergency requests, orders, revenue, commissions, and recent activity. Include date-range filters, trends, and links to the underlying records.
+
+Do not use hard-coded KPI figures as live values. Seed data may be shown only in an explicitly labeled development environment.
+
+## Verification
+
+Implement separate review queues for provider businesses and field workers. Show submitted identity and business documents, declared services or skills, location, application history, and completeness checks.
+
+Allow authorized officers to:
+
+* Approve an application.
+* Request changes with a required explanation.
+* Reject with a required reason.
+* Review a resubmission.
+
+Every decision must be made through a secure server-side operation that checks the administrator’s permission, verifies the current application state, updates it atomically, records the decision and actor, and creates an applicant notification. Keep documents in private storage and provide authorized, short-lived access for review.
+
+## Users, businesses, and roles
+
+Build searchable, paginated lists and detail views for customers, providers, field workers, and administrators. Show account status, business memberships, verification state, and relevant activity.
+
+Allow authorized actions such as suspend, reinstate, or invite an administrator. Require a reason for sensitive actions and confirmation before execution. Prevent an administrator from assigning a permission higher than their own. Preserve transaction history when an account is suspended.
+
+## Bookings and orders
+
+Show searchable booking and order tables with filters, details, status timelines, linked customer, provider, worker, vehicle, quotations, and payment information.
+
+Administrators may investigate problems and perform only explicitly permitted overrides. Require a reason for an override, enforce a valid state transition on the server, and write an immutable audit event. Do not silently change agreed prices or payment status.
+
+## Emergency dispatch
+
+Build an operations view with an emergency request queue, customer location, available qualified workers, distance or ETA when real routing data is configured, and assignment state. Provide map and list views.
+
+Dispatch must use a server-side atomic assignment operation. Prevent two workers from accepting the same exclusive job. Show expired or unanswered offers and allow authorized reassignment. Limit access to customer contact information and location to staff who need it for the active request.
+
+If map or live-location credentials are unavailable, show a functional list view and accurate location text. Do not fabricate live tracking or ETAs.
+
+## Marketplace moderation
+
+Review spare parts, car listings, rental vehicles, provider services, images, and reported content. Include Pending, Published, Rejected, and Removed states; seller details; listing history; and a required reason for rejection or removal.
+
+Publishing actions must check provider approval and content eligibility on the server. Record who made each decision and notify the seller.
+
+## Finance and payouts
+
+Show gross payments, refunds, platform commissions, provider earnings, worker earnings, pending payouts, completed payouts, and reconciliation exceptions. Use exact monetary calculations and clearly label each amount.
+
+Build payout review and approval, but require verified payment data and the configured payout provider before marking money as transferred. Keep payment-gateway secrets and webhooks server-side. Make financial actions idempotent and auditable. If no payment integration is configured, use a clearly labeled development mode and do not simulate real completed transfers.
+
+## Support and disputes
+
+Build ticket queues, assignment, priority, status, customer and provider conversation views, evidence attachments, internal notes, escalation, and resolution actions. Protect internal notes from mobile-app users.
+
+For disputes involving payments, preserve the original booking, quotation, order, and payment history. Record the resolution, administrator, reason, and any approved financial adjustment.
+
+## Reports and settings
+
+Provide date-filtered reports for bookings, orders, revenue, commissions, provider performance, service categories, emergency response, and verification turnaround. Support CSV export with access checks and sensible limits.
+
+Settings should cover platform information, service categories, commission configuration, notification templates, integration status, and administrator role permissions. Validate changes, require appropriate roles, and record before-and-after values for sensitive settings.
+
+Provide an audit log searchable by actor, entity, action, and date. Audit entries must be generated server-side and must not be editable through the dashboard.
+
+## Shared database and security
+
+Reuse existing platform tables where available, including `profiles`, `businesses`, `business_members`, `verification_submissions`, `customer_vehicles`, `services`, `products`, `bookings`, `job_assignments`, `orders`, `payments`, `payouts`, `conversations`, `messages`, and `notifications`.
+
+Add only the migrations needed for admin functions, such as:
+
+* `admin_role_assignments`
+* `admin_permissions`
+* `verification_decisions`
+* `listing_moderation_events`
+* `support_tickets`
+* `support_ticket_messages`
+* `support_internal_notes`
+* `dispute_resolutions`
+* `platform_settings`
+* `audit_events`
+
+Use foreign keys, indexes, constraints, timestamps, and exact monetary types. Enable Row Level Security on exposed tables. Apply least-privilege access by role and action. Do not rely on a role value the browser can edit.
+
+Implement sensitive actions through authenticated Supabase Edge Functions or a secure server layer. Validate the caller and permission inside each action, verify inputs, make transactional changes safely, and return typed errors. Keep elevated credentials only in secure server configuration. Supabase documents authenticated Edge Function calls and RLS-scoped access for user requests.
+
+## Tests and acceptance criteria
+
+Create tests for permission boundaries, verification decisions, dispatch concurrency, booking overrides, listing moderation, payment and payout state changes, and audit recording. Test that a support agent cannot approve payouts, a verification officer cannot change commission settings, and an ordinary mobile-app user cannot access admin data.
+
+Deliver the full source code, migrations, policies, server-side functions, `.env.example`, seed data, tests, and README. Document local Supabase setup, first-admin bootstrap, development commands, production build, and required external integrations.
+
+Run formatting, type checking, linting, tests, and the production build; fix errors. Every visible primary action must have a working flow. The final dashboard must let an authorized administrator sign in, review a provider, inspect bookings, dispatch an emergency job, moderate a listing, resolve a ticket, and inspect the corresponding audit events.

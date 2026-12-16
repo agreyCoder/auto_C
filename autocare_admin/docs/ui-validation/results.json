@@ -1,0 +1,306 @@
+{
+  "checks": 60,
+  "results": [
+    {
+      "route": "overview",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "verification",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "users",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "bookings",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "dispatch",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "marketplace",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "finance",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "support",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "reports",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "route": "overview",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "verification",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "users",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "bookings",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "dispatch",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "marketplace",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "finance",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "support",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "reports",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "overview",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "verification",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "users",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "bookings",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "dispatch",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "marketplace",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "finance",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "support",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "reports",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "overview",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "verification",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "users",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "bookings",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "dispatch",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "marketplace",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "finance",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "support",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "reports",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "overview",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "verification",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "users",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "bookings",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "dispatch",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "marketplace",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "finance",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "support",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "reports",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "overview",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "verification",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "users",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "bookings",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "dispatch",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "marketplace",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "finance",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "support",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "reports",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "width": 1920,
+      "overflow": false
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,5 @@
+project_id = "autocare-shared"
+[functions.admin-action]
+verify_jwt = false
+[functions.gateway-webhook]
+verify_jwt = false
